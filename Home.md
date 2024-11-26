@@ -3,5 +3,5 @@ Projektin aluksi luodaan repositorioon **virtuaaliympäristö komennolla** `pyth
 
 Virtuaaliympäristön luonnin jälkeen päivitetään pakettienhallintasovellus pip komennolla `python -m pip install --upgrade pip`
 
-Kun pakettien hallinta on päivitetty asennetaan PySide6:n kirjastot komennolla pip install PySide6. Uusien kirjastojen latauksen jälkeen päivitetään requirements.txt-tiedosto komennolla pip freeze > requirements.txt. Muut sovelluskehittäjät voivat tämän jälkeen päivittää oman repositorionsta riippuvuudet komennolla pip install -r requirements.txt
+Kun pakettien hallinta on päivitetty asennetaan PySide6:n kirjastot komennolla `pip install PySide6`. Uusien kirjastojen latauksen jälkeen päivitetään `requirements.txt-tiedosto komennolla ``pip freeze > requirements.txt`. Muut sovelluskehittäjät voivat tämän jälkeen päivittää oman repositorionsta riippuvuudet komennolla `pip install -r requirements.txt`
  
