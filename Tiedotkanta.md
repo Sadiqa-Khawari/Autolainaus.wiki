@@ -1,4 +1,4 @@
-# käsitelmalli
+# käsitemalli
 Tietokannan käsitelmalli (ER-kaavio) on seuraava:
 
 ![Autolainaussovelluksen käsitelmä](https://github.com/Sadiqa-Khawari/Autolainaus/blob/development/docs/pictures/AutolainausArchitect.png)
