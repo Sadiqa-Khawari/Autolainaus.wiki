@@ -60,3 +60,19 @@ Kun käyttäjä painaa hiiren painikkeita tai käyttää näppäimistöä syntyy
 ```
 
 Esimerkissä käyttöliittymäelementin nimi on `tulostaPushButton` ja tapahtuma on clicked (hiiren 1-napin painallus). Se kutsuu metodia `updatePrintedLabel(self)`, joka muuttaa käyttöliittymässä olevan tekstin `tulostettuLabel` sisällöksi merkkijonon `'Tulostettu'`.
+
+## Varsinaisen ohjelman luominen ja käynnistäminen
+
+Kun luokkamääritykset on tehty, luodaan sovellus ja käynnistään se seuraavalla tavalla:
+
+```python
+# Luodaan sovellus
+app = QtWidgets.QApplication(sys.argv)
+
+# Luodaan objekti pääikkunalle ja tehdään siitä näkyvä
+window = MainWindow()
+window.show()
+
+# Käynnistetään sovellus ja tapahtumienkäsittelijä
+app.exec()
+```
