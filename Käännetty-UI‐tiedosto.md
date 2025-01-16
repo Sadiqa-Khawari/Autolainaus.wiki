@@ -39,7 +39,7 @@ Varsinainen käyttöliittymä luodaan `MainWindow`-luokan olioihin ominaisuutena
 
 ## Käyttöliittymän toimitojen ohjelmointi
 
-Kun käyttäjä painaa hiiren painikkeita tai käyttää näppäimistöä syntyy ns. **Event** (taphatuma). Kun se yhdistetään käyttöliittymäelementtiin, jonka kohdalla se on tapahtunut saadaan ns. **Signal** (signaali). Sen tarkoituksena on aikaansaada jokin toiminto, joita Qt kutsuu nimellä Slot. Se on yksinkertaisesti metodi, jota kutsutaan, kuten seuraavassa esimerkissä on tehty (jatkoa edell. koodikatkelmalle):
+Kun käyttäjä painaa hiiren painikkeita tai käyttää näppäimistöä syntyy ns. **Event** (taphatuma). Kun se yhdistetään käyttöliittymäelementtiin, jonka kohdalla se on tapahtunut saadaan ns. **Signal** (signaali). Sen tarkoituksena on aikaansaada jokin toiminto, joita Qt kutsuu nimellä **Slot**. Se on yksinkertaisesti metodi, jota kutsutaan, kuten seuraavassa esimerkissä on tehty (jatkoa edell. koodikatkelmalle):
 
 ```python
 # OHJELMOIDUT SIGNAALIT
