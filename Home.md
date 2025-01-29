@@ -23,6 +23,8 @@ Ohjelmisto hyödyntää PostgreSQL-tietokantapalvelinta. Siinä on kaksi erillis
 1. Opettajan sovellus, joka mahdollistaa uusien opiskelijoiden ja autojen rekisteröinnin. Pääikkuna on administrative.ui. Python kielelle käännetty tiedosto on `administrative_ui.py` ja varsinainen ohjelmatiedosto `administrative.py`
 Lisäksi sovellukset käyttävät yhteisiä moduuleita, jotka ilmenevät seuraavasta taulukosta:
 
+Lisäksi sovellukset käyttävät yhteisiä moduuleita, jotka ilmenevät seuraavasta taulukosta:
+
 
 |Tiedosto | Käyttötarkoitus
 -- | --
