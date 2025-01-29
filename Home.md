@@ -17,7 +17,9 @@ Visual Studio Code -laajennus `Qt` for `Python` mahdollistaa `.ui`-tiedostojen a
 Jos `_ui.py`-tiedostoa ei muodostu, sen voi myös tehdä komentoriviltä `pyside6-uic tiedosto.ui  -o tiedosto_ui.py`, jossa `tiedosto` on QtDesignerin käyttöliittymätiedoston nimi.
 
 # Sovelluksen moduulirakenne
-Ohjelmisto hyödyntää PostgreSQL-tietokantapalvelinta. Siinä on kaksi erillistä sovellusta:
+Ohjelmisto hyödyntää **PostgreSQL**-tietokantapalvelinta. Siinä on kaksi erillistä sovellusta:
+
+![image](https://github.com/user-attachments/assets/2890a759-0ac3-4411-b320-c6acbd4c6d0a)
 
 1. Opiskelijan sovellus, joka mahdollistaa ainoastaa auton lainaamisen ja palauttamisen. Sen pääikkunan sisältö on määritelty tiedostossa user.ui. Python kielelle käännetty tiedosto on `user_ui.py` ja varsinainen ohjelmatiedosto `lending.py`
 1. Opettajan sovellus, joka mahdollistaa uusien opiskelijoiden ja autojen rekisteröinnin. Pääikkuna on administrative.ui. Python kielelle käännetty tiedosto on `administrative_ui.py` ja varsinainen ohjelmatiedosto `administrative.py`
@@ -39,6 +41,7 @@ Moduulit on tallennettu kirjastoksi kansioon `lendingModules`. Jotta kansiota vo
 
 Tiedostojen väliset riippuvuudet ilmenevät seuraavasta kaaviosta:
 
+![image](https://github.com/user-attachments/assets/e76e2533-43de-43c6-903c-b4a26b3ccd44)
 
 
 
