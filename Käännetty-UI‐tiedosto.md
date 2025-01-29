@@ -1,4 +1,4 @@
-# Python-kielelle käännetty UI-tiedosto
+## Python-kielelle käännetty UI-tiedosto
 
 QtDisigner tuotaa **XML** (eXtensible Markup Language) tiedostoja, joissa on ohjeet käyttöliittymän piirtämiseen.
 Ohjelmointikielet eivät kuitenkaan osaa suoraan käyttää niitä, PYSide-projekteissa yleensä tehdään erillinen Python-tiedosto, jossa XML-ohjeet ovat suoraan Python-mudossa. Ui-tiedosto voidaan muuntaa joko komennolla `Pyside6-uic uitiedosto.ui -o pythontiedosto.py` tai asentamalla Visual Studio Codeen **Qt for Python**-laajennus, jokasuorittaa konversion automaattisesti aina kun UI-tiedosto tallennetaan Qt Designer-ohjelmassa. Laajennus luo Ui-tiedostosta`_ui.py`-loppuisen tiedoston. Projektissa kannataakin nimetä tiedostot esim. seuraavasti: UI-tiedosto `mainWindow.ui`, käännetty käyttöliittymätiedosto `mainWindow_ui.py`ja varsinainen ohjelmatiedosto `mainWindow.py. Tällä tavoin tiedostojen nimet liittävät toisiinsa kuuvat tiedostot yhteen.
