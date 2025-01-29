@@ -19,7 +19,7 @@ Jos `_ui.py`-tiedostoa ei muodostu, sen voi myös tehdä komentoriviltä `pyside
 # Sovelluksen moduulirakenne
 Ohjelmisto hyödyntää PostgreSQL-tietokantapalvelinta. Siinä on kaksi erillistä sovellusta:
 
-1. Opiskelijan sovellus, joka mahdollistaa ainoastaa auton lainaamisen ja palauttamisen. Sen pääikkunan sisältö on määritelty tiedostossa lending.ui. Python kielelle käännetty tiedosto on `lending_ui.py` ja varsinainen ohjelmatiedosto `lending.py`
+1. Opiskelijan sovellus, joka mahdollistaa ainoastaa auton lainaamisen ja palauttamisen. Sen pääikkunan sisältö on määritelty tiedostossa user.ui. Python kielelle käännetty tiedosto on `user_ui.py` ja varsinainen ohjelmatiedosto `lending.py`
 1. Opettajan sovellus, joka mahdollistaa uusien opiskelijoiden ja autojen rekisteröinnin. Pääikkuna on administrative.ui. Python kielelle käännetty tiedosto on `administrative_ui.py` ja varsinainen ohjelmatiedosto `administrative.py`
 Lisäksi sovellukset käyttävät yhteisiä moduuleita, jotka ilmenevät seuraavasta taulukosta:
 
