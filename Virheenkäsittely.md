@@ -1,6 +1,8 @@
 # Virhetilanteiden genenrointi ja käsittely
 Sovelluksen **PostgreSQL**-tietokannan hallintajärjestelmä generoi virheilmoitukset vääristä tietotyypeistä, puuttuvista pakollisista tiedoista tai viite-eheys sääntöjen rikkomuksista. Ne pitää saada pääohjelman `administrative.py` käyttöön. Tämä edellyttää virhetilanteiden generointia kaikissa kirjastoissa ja moduuleissa joita pääohjelma käyttää. Seuraavassa kaaviossa on kuvattu koko ketju:
 
+![image](https://github.com/user-attachments/assets/4df3eae0-bfb6-4fb2-b8c1-072c694cd4e2)
+
 `dbOperations.py`-moduulissa on määriteltävä virhetilanne (raise error), jotta virhetieto välittyy pääohjelmalle `administrative.py`. Siellä ei enää saa käyttää `raise`-komentoa, koska se johtaisi ajonaikaiseen virheeseen. Pääohjelma reagoi virheeseen luomalla `msgBox`-olion.
 
 Sama tilanne pätee myös kaikkiin muihin moduuleihin, joita sovellus käyttää. Jos niissä on generoitu virheilmoituksia, ne pitää muistaa välittää `raise`-komennolla pääohjelmalle käsiteltäväksi.
