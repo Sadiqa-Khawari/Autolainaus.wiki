@@ -1,7 +1,14 @@
-## Python-kielelle käännetty UI-tiedosto
+# Python-kielelle käännetty UI-tiedosto
 
 QtDisigner tuotaa **XML** (eXtensible Markup Language) tiedostoja, joissa on ohjeet käyttöliittymän piirtämiseen.
 Ohjelmointikielet eivät kuitenkaan osaa suoraan käyttää niitä, PYSide-projekteissa yleensä tehdään erillinen Python-tiedosto, jossa XML-ohjeet ovat suoraan Python-mudossa. Ui-tiedosto voidaan muuntaa joko komennolla `Pyside6-uic uitiedosto.ui -o pythontiedosto.py` tai asentamalla Visual Studio Codeen **Qt for Python**-laajennus, jokasuorittaa konversion automaattisesti aina kun UI-tiedosto tallennetaan Qt Designer-ohjelmassa. Laajennus luo Ui-tiedostosta`_ui.py`-loppuisen tiedoston. Projektissa kannataakin nimetä tiedostot esim. seuraavasti: UI-tiedosto `mainWindow.ui`, käännetty käyttöliittymätiedosto `mainWindow_ui.py`ja varsinainen ohjelmatiedosto `mainWindow.py. Tällä tavoin tiedostojen nimet liittävät toisiinsa kuuvat tiedostot yhteen.
+
+## Käännöstyökalut
+Komentorivityökalun lisäksi uusin QtDesigner mahdollistaa Python-koodin kopioimisen suoraan käyttöliittymän `Forms`-valikosta: `Form - View Python Code...`. Käännös voidaan myös automatisoida Visual Studio Coden Qt for Python -laajennuksen avulla, joka myös lisää joitakin Qt:n ominaisuuksia intellisenseen.
+> ⚠️ VS Coden päivitysten jälkeen laajennus ei vältämättä toimi ilman editorin ja uudelleen käynnistämistä. Laajennus avaa seuraavan ikkun käynnistyttyään.
+
+![image](https://github.com/user-attachments/assets/28384352-7518-4ffa-88a6-2ac2bca92a7d)
+
 
 ## Varsinaisen sovelluksen ja käyttöliittymän yhdistäminen
 Jos alkuperäistä käyttöliittymää `mainWindow.ui` muokataan, kaikki käännettyyn käyttöliittymään `mainWindow_ui.py` tehdyt muutokset menetetään. Tästä syystä kaikki oma koodi pitäisi kirjoittaa varsinaiseen ohjelmatiedostoon `mainWindow.py`. Seuraavassa esimerkissä on malline, jonka avulla voi yhdistää käyttöliittymän varsinaiseen ohjelmatiedostoon.
