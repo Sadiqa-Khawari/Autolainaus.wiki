@@ -27,6 +27,9 @@ Installation Log: C:\Users\adm.STARASOFT\AppData\Local\Temp\install-postgresql.l
 
 #  Tietokannan palautus
 Tämänhetkisessä PGAdmin-sovelluksessa on virhe, jonka takia skriptiä, jolla tietokanta luodaan ei voi suorittaa. Myöskään tietokanan varmuuskopiota ei voi suoraan palauttaa. Tästä syytä tietokanta on luotava uudelleen graafisesta käyttöliittymästä käsin. Seuraavassa kuvassa on oikea asetukset:
+
+![image](https://github.com/user-attachments/assets/bf3f24f8-b422-4233-ad40-6289750183a3)
+
 Graafinen käyttöliittymä luo seuraavan skriptin tietokannan luomiseksi:
 
 ```python
