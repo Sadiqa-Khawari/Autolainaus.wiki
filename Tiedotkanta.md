@@ -10,7 +10,7 @@ Sovelluksen tietokannaksi on ennalta valittu **PostgreSQL**, joka on valmiiksi a
 
 > :bulb: opekoneeseen on asennettu myös PostgreSQL versio 17. Se käyttää porttia `5433` ja salasana on se tuttu vakiosalasana
 
-```
+```python
 Installation Directory: C:\Program Files\PostgreSQL\17
 Server Installation Directory: C:\Program Files\PostgreSQL\17
 Data Directory: C:\Program Files\PostgreSQL\17\data
@@ -29,7 +29,7 @@ Installation Log: C:\Users\adm.STARASOFT\AppData\Local\Temp\install-postgresql.l
 Tämänhetkisessä PGAdmin-sovelluksessa on virhe, jonka takia skriptiä, jolla tietokanta luodaan ei voi suorittaa. Myöskään tietokanan varmuuskopiota ei voi suoraan palauttaa. Tästä syytä tietokanta on luotava uudelleen graafisesta käyttöliittymästä käsin. Seuraavassa kuvassa on oikea asetukset:
 Graafinen käyttöliittymä luo seuraavan skriptin tietokannan luomiseksi:
 
-´´´python
+```python
 CREATE DATABASE autolainaus
     WITH
     OWNER = postgres
@@ -40,10 +40,10 @@ CREATE DATABASE autolainaus
     LOCALE_PROVIDER = 'libc'
     CONNECTION LIMIT = -1
     IS_TEMPLATE = False;
-´´´
+```
 Jos palautus ei onnistu edellä kuvatulla tavalla, voi käyttää alkuperäistä SQL Power Architect-skriptiä (https://github.com/TiViOpetus/Autolainaus/blob/dev-admin/SQL/createTables.sql) tietokannan taulujen ja laskurien (sekvenssien) luomiseen.
 
-´´´python
+```python
 -- Luo autolainaustietokannan taulut ja laskurit
 
 CREATE TABLE auto (
@@ -121,10 +121,10 @@ REFERENCES lainaaja (hetu)
 ON DELETE NO ACTION
 ON UPDATE NO ACTION
 NOT DEFERRABLE;
-´´´
+```
 Testaamisessa tarvittavan datan voi lisätä seuraavalla skriptillä:
 
-´´´python
+```python
 --Database example data
 
 INSERT INTO public.ryhma (ryhma, vastuuhenkilo) VALUES ('Auto22', 'Sami Nikkilä');
@@ -138,4 +138,4 @@ INSERT INTO public.lainaaja (hetu, sahkoposti, etunimi, sukunimi, ryhma, ajokort
 INSERT INTO public.lainaaja (hetu, sahkoposti, etunimi, sukunimi, ryhma, ajokorttiluokka) VALUES ('160201A145X', '55577@edu.raseko.fi', 'Jonne', 'Janttari', 'Auto22', 'A2');
 INSERT INTO public.lainaaja (hetu, sahkoposti, etunimi, sukunimi, ryhma, ajokorttiluokka) VALUES ('181203A543R', '65643@edu.raseko.fi', 'Tuittu', 'Kiukkunen', 'Autosähkö24', 'ABEC');
 INSERT INTO public.lainaaja (hetu, sahkoposti, etunimi, sukunimi, ryhma, ajokorttiluokka) VALUES ('150498-169A', '32323@edu.raseko.fi', 'Herman', 'Hoikka', 'Auto22', 'ABD');
-´´´
+```
