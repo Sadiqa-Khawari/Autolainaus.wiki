@@ -143,3 +143,66 @@ INSERT INTO public.lainaaja (hetu, sahkoposti, etunimi, sukunimi, ryhma, ajokort
 INSERT INTO public.lainaaja (hetu, sahkoposti, etunimi, sukunimi, ryhma, ajokorttiluokka) VALUES ('181203A543R', '65643@edu.raseko.fi', 'Tuittu', 'Kiukkunen', 'Autosähkö24', 'ABEC');
 INSERT INTO public.lainaaja (hetu, sahkoposti, etunimi, sukunimi, ryhma, ajokorttiluokka) VALUES ('150498-169A', '32323@edu.raseko.fi', 'Herman', 'Hoikka', 'Auto22', 'ABD');
 ```
+# Näkymät
+Näkymät ovat tietokantaan pysyvästi tallennettuja kyselyitä. Ne näkyvät psycopg2-kirjastolle samalla tavalla kuin taulutkin. Niistä voidaan lukea tarvittavat tiedot käyttöliittymään. Niiden avulla ei voi kuitenkaan tehdä suoraan tallennuksia tietokantaan. Seuraavat kyselyt tuottavat tiedot ajossa ja vapaana olevista autoista:
+
+```sql
+-- Ajossa olevat autot: palautus-sarake on tyhjä
+ SELECT rekisterinumero
+   FROM lainaus
+  WHERE palautus IS NULL
+  ORDER BY rekisterinumero;
+```
+
+Edellisen kyselyn perusteella tehdään näkymä ajossa:
+```sql
+CREATE VIEW public.ajossa AS
+ SELECT rekisterinumero
+   FROM lainaus
+  WHERE palautus IS NULL
+  ORDER BY rekisterinumero;
+```
+```sql
+-- Vapaana olevien autojen rekisterinumerot alikyselyllä selvitettynä
+SELECT rekisterinumero FROM public.auto
+	WHERE rekisterinumero NOT IN (
+		SELECT rekisterinumero
+			FROM public.ajossa
+	)
+	ORDER BY rekisterinumero ASC 
+```
+
+Tämä alikysely on taas tallennettu nimellä `public.vapaana`
+
+Peruskäyttäjän käyttöliittymää varten tehtiin näkymä seuraavan kyselyn avulla:
+```sql
+SELECT ajossa.rekisterinumero, merkki, malli, henkilomaara
+FROM public.ajossa, public.auto
+WHERE ajossa.rekisterinumero = auto.rekisterinumero;
+```
+Edellisessä esimerkissä on käytetty perinteistä WHERE-ehtoa. Nykyaikaisempi tapa on käyttää ns. liitosehtoja (join):
+```sql
+-- Sisäliitos INNER JOIN liittää taulun ja näkymän toisiinsa oikealla talvalla
+-- rekisterinumero-sarake löytyy molemmista, joten sen yhteydessä on näkymän nimi
+-- merkki, malli ja henkilomaara on vain autotaulussa, jolloin taulun nimeä ei tarvita
+SELECT ajossa.rekisterinumero, merkki, malli, henkilomaara
+FROM public.ajossa INNER JOIN public.auto ON ajossa.rekisterinumero = auto.rekisterinumero; 
+
+```
+# Liitostyypit
+Tauluja ja näkymiä voidaan liittää eri tavoin toisiinsa. Tietokantapalvelimesta riippuen käytettävissä on seuraavat liitokset:
+
+* `INNER JOIN` ne rivit valitaan, joissa molempien taulujen vastinkentissä on sama arvo
+* `LEFT OUTER JOIN` vasemmanpuoleisesta taulusta valitaan kaikki rivit ja oikenpuoleista vain ne rivit, joissa arvo on sama
+* `RIGHT OUTER JOIN` oikeanpuoleisesta taulusta valitaan kaikki rivit ja vasemmanpuoleisesta vain ne rivit, joissa arvo on sama
+* `FULL OUTER JOIN` molemmista tauluista valitaan kaikki rivit
+* `NATURAL JOIN` yhdistää taulut kuten INNER JOIN, mutta sarakenimiä ei määritellä erikseen, ei suositeltava tapa, eikä tuettu kaikissa palvelimissa
+* `CROSS JOIN` tulosjoukossa vasemman taulun rivimäärä x oikean taulun rivimäärä tuloksia -> puutaheinää
+Seuraavassa esimerkissä on vasen ulkoliitos, jolla saadaan kaikki opiskelija ja heidän palauttamattomat lainauksensa:
+```sql
+SELECT etunimi, sukunimi, ryhma, rekisterinumero
+	FROM public.lainaaja LEFT OUTER JOIN public.lainaus ON lainaaja.hetu = lainaus.hetu
+	WHERE palautus IS NULL;
+```
+Tulosjoukko näyttää seuraavalta: 
+![image](https://github.com/user-attachments/assets/dcf2bf80-bc3e-4bcf-bdd8-a910d90fef38)
