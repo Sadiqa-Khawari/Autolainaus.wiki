@@ -205,4 +205,5 @@ SELECT etunimi, sukunimi, ryhma, rekisterinumero
 	WHERE palautus IS NULL;
 ```
 Tulosjoukko näyttää seuraavalta: 
+
 ![image](https://github.com/user-attachments/assets/dcf2bf80-bc3e-4bcf-bdd8-a910d90fef38)
