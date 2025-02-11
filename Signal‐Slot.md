@@ -36,3 +36,5 @@ Edellisessä esimerkissä anonyymifunktio `lambda` toimii agenttina ja vastaanot
 
 
 
+
+
