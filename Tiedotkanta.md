@@ -207,3 +207,22 @@ SELECT etunimi, sukunimi, ryhma, rekisterinumero
 Tulosjoukko näyttää seuraavalta: 
 
 ![image](https://github.com/user-attachments/assets/dcf2bf80-bc3e-4bcf-bdd8-a910d90fef38)
+
+## Joukko-oppi
+Joukko-opilliset operaatiot unioni (union), leikkaus (intersection) ja erotus (exception) ovat käytettävissä suurimmassa osassa tietokantoja. Unionilla voi yhdistää kaksi tulosjoukkoa toisiinsa. Jos jokin alkio (tietue) esiintyy molemmissa, se tulee tulosjoukkoon vain kerran. Leikkauksessa taas nähdään, mitä yhteisiä alkoita (rivejä) kahdessa joukossa on. Erotuksessa ensimmäisestä joukosta poistetaan jälkimmäisen joukon alkiot.
+```sql
+-- Joukko-opillinen ratkaisu: kahden joukon erotus
+
+-- Joukko 1 kaikkien autojen rekisterinumerot
+SELECT rekisterinumero
+	FROM public.auto
+
+-- Erotus operaatio
+EXCEPT
+
+-- Joukko 2 ajossa olevien autojen rekisterinumerot
+SELECT rekisterinumero
+	FROM public.lainaus
+	WHERE palautus IS NULL;
+```
+Edellisessä koodissa luodaan vapaina olevien rekisterinumeroiden joukko näkymää varten.
